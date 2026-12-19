@@ -14,4 +14,6 @@ Click **Choose both files** on the page (or drop them on it) and pick:
 
 The files are read in your browser only; nothing is uploaded. The page remembers them for your next visit.
 
+The page opens on GAMMA's default binds (its stock MCM values and `user.ltx`); **Show GAMMA defaults** returns to them.
+
 Hotkeys from mods outside GAMMA's list still show up, under "Other mods", named after their MCM setting.
