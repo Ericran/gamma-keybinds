@@ -21,6 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe 
 h1{font:800 clamp(34px,5vw,52px)/1.02 "Barlow Condensed",Impact,sans-serif;margin:0 0 10px}
 h2{font:800 26px/1.1 "Barlow Condensed",Impact,sans-serif;margin:0 0 12px}
 header p{max-width:68ch;margin:0;color:var(--mute)}
+header p.sub{font:600 18px/1.25 Barlow,sans-serif;color:var(--ink);margin:0 0 8px}
 header{border-top:6px solid var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;border-radius:4px}
@@ -48,8 +49,8 @@ header{border-top:6px solid var(--acc)}
 .k .tri{position:absolute;top:3px;right:5px;color:var(--acc);font-weight:800}
 .blk{display:grid;gap:5px;align-content:start}
 .mouse{width:calc(var(--u)*3.4)}
-.mouse .k{height:auto;min-height:calc(var(--u)*.8)}
-.mouse svg{width:100%;height:auto}
+.mouse{display:grid;gap:var(--g);align-content:start}
+.mouse svg{width:100%;height:calc(var(--u)*2.55)}
 .detail{margin-top:18px;border:1px solid var(--keyb);background:var(--key);padding:14px 16px;border-radius:5px;min-height:90px}
 .detail h3{margin:0 0 8px;font:800 20px "Barlow Condensed",sans-serif}
 .line{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding:4px 0;border-top:1px solid var(--keyb)}
@@ -79,6 +80,22 @@ kbd{font:700 13px "Barlow Condensed",sans-serif;border:1px solid var(--keyb);bor
 .btn{min-height:44px;padding:0 16px;border-radius:4px;border:0;background:var(--acc);color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer}
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--keyb)}
 .status{font-size:14px;color:var(--mute);margin-left:8px}
+.ed{display:grid;gap:10px}
+.ed .top2{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ed h3{margin:0}
+.cur{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px solid var(--keyb);flex-wrap:wrap}
+.rm{min-height:32px;padding:0 10px;border:1px solid var(--keyb);background:var(--bg);color:var(--ink);border-radius:4px;cursor:pointer;font:600 13px Barlow,sans-serif}
+.opts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:14px}
+.opts select,.ed input{min-height:40px;font:16px Barlow,sans-serif;border:1px solid var(--keyb);border-radius:4px;background:var(--bg);color:var(--ink);padding:0 8px}
+.ed input{width:100%}
+.res{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto;border:1px solid var(--keyb);border-radius:4px}
+.res button{display:grid;grid-template-columns:1fr auto;gap:2px 12px;width:100%;text-align:left;padding:7px 10px;border:0;border-bottom:1px solid var(--keyb);background:var(--key);color:var(--ink);font:15px Barlow,sans-serif;cursor:pointer}
+.res button:hover,.res button:focus-visible{background:var(--bg);outline:2px solid var(--acc);outline-offset:-2px}
+.res small{color:var(--mute);font-size:13px}
+.res .now{text-align:right;font-size:13px;color:var(--mute)}
+.edits{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn:disabled{opacity:.4;cursor:default}
+.dirty{font-weight:700;color:var(--acc)}
 @media(prefers-reduced-motion:no-preference){.k{transition:background .15s}}
 </style>
 </head>
@@ -86,7 +103,8 @@ kbd{font:700 13px "Barlow Condensed",sans-serif;border:1px solid var(--keyb);bor
 <header class="band">
 <div class="top"><div>
 <h1>G.A.M.M.A KEYBIND MAP</h1>
-<p>Every hotkey in a G.A.M.M.A install: mod hotkeys from MCM, xrRazom's co-op keys, and the game binds GAMMA's mods use. Grey labels are the game's own binds. Hover or tap a key for details.</p>
+<p class="sub">Every hotkey in a G.A.M.M.A install.</p>
+<p>Mod hotkeys from MCM, xrRazom's co-op keys, and the game binds GAMMA's mods use. Grey labels are the game's own binds. Hover for details, or click to modify keybinds.</p>
 </div>
 <div class="load" id="drop">
 <b>See your own binds</b>
@@ -98,7 +116,8 @@ kbd{font:700 13px "Barlow Condensed",sans-serif;border:1px solid var(--keyb);bor
 <button class="btn" id="pick">Choose both files</button>
 <button class="btn alt" id="example">Show GAMMA defaults</button>
 <span class="status" id="status"></span>
-<div class="src" style="margin-top:6px">Or drop files here.</div>
+<div class="src" style="margin-top:6px">Or drop files here. Click any key on the map to change what is bound to it.</div>
+<div class="edits"><span id="changes" class="src">No changes</span><button class="btn" id="export" disabled>Export files</button><button class="btn alt" id="undo" disabled>Undo all</button></div>
 </div>
 </div>
 <div class="chips" id="chips"></div>
@@ -123,20 +142,20 @@ const KN={ESCAPE:"Esc",MINUS:"-",EQUALS:"=",BACK:"Backspace",TAB:"Tab",LBRACKET:
 const kname=n=>{if(/^mouse\d$/i.test(n))return "Mouse"+n.slice(5);if(!/^k/.test(n))return null;const s=n.slice(1).toUpperCase();if(KN[s])return KN[s];let m=s.match(/^NUMPAD(\d)$/);if(m)return "Num"+m[1];if(/^(F\d{1,2}|[A-Z0-9])$/.test(s))return s;return null};
 const MODS=["","Shift","Ctrl","Alt"],MODE=["","2x","hold"];
 function parseMCM(t){const v={};let sec=null,any=false;for(const l of t.replace(/\r/g,"").split("\n")){const s=l.match(/^\[(.+)\]/);if(s){sec=s[1];any=true;continue}const m=l.match(/^\s*([^=;\[]+?)\s*=\s*(.*?)\s*$/);if(m&&(!any||sec==="mcm"))v[m[1]]=m[2]}return v}
-function parseUser(t){return t.replace(/\r/g,"").split("\n").map(l=>l.trim().split(/\s+/)).filter(a=>a[0]==="bind"&&a.length>=3).map(a=>[a[1],a[2]])}
+function parseUser(t){return t.replace(/\r/g,"").split("\n").map(l=>l.trim().split(/\s+/)).filter(a=>(a[0]==="bind"||a[0]==="bind_sec")&&a.length>=3).map(a=>[a[1],a[2],a[0]==="bind_sec"])}
 let D;
 function compute(vals,binds){
  const b=[],e=[],un=[],known=new Set();
  for(const x of DB.m){known.add(x.p);if(x.mo)known.add(x.mo);if(x.md)known.add(x.md);
   const v=parseInt(vals[x.p]),k=DIK[v];
   if(!k){if(x.p in vals||x.c==="L")un.push(x);continue}
-  b.push({k,m:MODS[parseInt(vals[x.mo])||0]||"",d:MODE[parseInt(vals[x.md])||0]||"",l:x.l,s:x.s,c:x.c,n:x.n})}
+  b.push({p:x.p,k,m:MODS[parseInt(vals[x.mo])||0]||"",d:MODE[parseInt(vals[x.md])||0]||"",l:x.l,s:x.s,c:x.c,n:x.n})}
  for(const [p,raw] of Object.entries(vals)){if(known.has(p))continue;const leaf=p.split("/").pop(),v=parseInt(raw);
   if(!/(key|bind)/i.test(leaf)||/(mod|mode|press|pos|style|size|time|delay|second|hold)/i.test(leaf)||!(v>1)||!DIK[v])continue;
-  b.push({k:DIK[v],m:"",d:"",l:leaf.replace(/_/g," "),s:p.split("/")[0],c:"O",n:"not in the built-in list"})}
+  b.push({p,k:DIK[v],m:"",d:"",l:leaf.replace(/_/g," "),s:p.split("/")[0],c:"O",n:"not in the built-in list"})}
  const boundAct=new Set();
- for(const [a,n] of binds){const k=kname(n);if(!k)continue;boundAct.add(a);const c=DB.c[a];
-  if(c)b.push({k,m:"",d:"",l:c[0],s:c[2],c:c[1],n:"game bind"+(c[3]?" · "+c[3]:"")});else e.push({k,l:DB.a[a]||a})}
+ for(const [a,n,sec] of binds){const k=kname(n);if(!k)continue;boundAct.add(a);const c=DB.c[a];
+  if(c)b.push({a,sec,k,m:"",d:"",l:c[0],s:c[2],c:c[1],n:"game bind"+(sec?" · second key":"")+(c[3]?" · "+c[3]:"")});else e.push({a,sec,k,l:(DB.a[a]||a)+(sec?" (2nd key)":"")})}
  for(const a of ["xrr_voice_ptt","xrr_tag","xrr_chat"])if(binds.length&&!boundAct.has(a))un.push({l:DB.c[a][0],s:"xrRazom"});
  D={b,e,un}}
 const R=[
@@ -148,7 +167,7 @@ const R=[
  [["LCtrl",1.5],["Win",1.25],["LAlt",1.25],["Space",6.25],["RAlt",1.25],["Menu",1.25],["RCtrl",1.5]]];
 const NAV=[[["Ins"],["Home"],["PgUp"]],[["Del"],["End"],["PgDn"]],[[0],[0],[0]],[[0],["Up"],[0]],[["Left"],["Down"],["Right"]]];
 const NUM=[[["NumLock"],["Num/"],["Num*"],["Num-"]],[["Num7"],["Num8"],["Num9"],["Num+"]],[["Num4"],["Num5"],["Num6"],[0]],[["Num1"],["Num2"],["Num3"],["NumEnter"]],[["Num0",2.08],["Num."],[0]]];
-const SHOW={"Num-":"Num −","Num+":"Num +","Num*":"Num *","Num/":"Num /","NumEnter":"Num Ent","LShift":"Shift","RShift":"Shift","LCtrl":"Ctrl","RCtrl":"Ctrl","LAlt":"Alt","RAlt":"AltGr","NumLock":"Num"};
+const SHOW={"Num-":"Num −","Num+":"Num +","Num*":"Num *","Num/":"Num /","NumEnter":"Num Ent","LShift":"Shift","RShift":"Shift","LCtrl":"Ctrl","RCtrl":"Ctrl","LAlt":"Alt","RAlt":"AltGr","NumLock":"Num","Mouse1":"Left","Mouse2":"Right","Mouse3":"Wheel click","Mouse5":"Side · fwd","Mouse4":"Side · back"};
 const on=new Set(Object.keys(CAT));
 const byKey=k=>D.b.filter(x=>x.k===k&&on.has(x.c));
 const engKey=k=>D.e.filter(x=>x.k===k);
@@ -168,17 +187,16 @@ function keyHTML(k,w){
  return `<button class="k${xs.length?" on":""}" style="--w:${w||1};--cat:${c}" data-k="${esc(k)}" aria-label="${esc(SHOW[k]||k)}"><b>${esc(SHOW[k]||k)}</b>${clash.has(k)?'<i class="tri">▲</i>':""}${lines}${more}${eng}</button>`}
 function rowsHTML(rows){return rows.map(r=>`<div class="row">${r.map(c=>typeof c==="number"?`<div class="k gap" style="--w:${c}"></div>`:keyHTML(c[0],c[1])).join("")}</div>`).join("")}
 function mouseHTML(){
- const t=k=>{const xs=byKey(k),es=engKey(k);return (xs.map(x=>x.l).concat(es.map(e=>e.l))).join(" · ")||"—"};
  const col=k=>byKey(k)[0]?`var(--${byKey(k)[0].c})`:"var(--keyb)";
- return `<div class="mouse"><svg viewBox="0 0 230 300" role="img" aria-label="Mouse buttons">
+ return `<div class="mouse"><svg viewBox="40 12 150 206" role="img" aria-label="Mouse buttons">
  <rect x="60" y="20" width="110" height="190" rx="55" fill="var(--key)" stroke="var(--keyb)" stroke-width="2"/>
- <line x1="115" y1="20" x2="115" y2="95" stroke="var(--keyb)" stroke-width="2"/><rect x="108" y="45" width="14" height="30" rx="7" fill="var(--ink)"/>
+ <line x1="115" y1="20" x2="115" y2="95" stroke="var(--keyb)" stroke-width="2"/><rect x="108" y="45" width="14" height="30" rx="7" fill="${byKey("Mouse3")[0]?col("Mouse3"):"var(--ink)"}"/>
  <rect x="52" y="105" width="14" height="30" rx="4" fill="${col("Mouse5")}"/><rect x="52" y="142" width="14" height="30" rx="4" fill="${col("Mouse4")}"/>
  </svg>
- ${[["Mouse1","Left"],["Mouse2","Right"],["Mouse3","Wheel click"],["Mouse5","Side · forward"],["Mouse4","Side · back"]].map(([k,n])=>`<button class="k${byKey(k).length?" on":""}" style="--w:3.4;margin-top:var(--g);--cat:${byKey(k)[0]?`var(--${byKey(k)[0].c})`:""}" data-k="${k}"><b>${n}${clash.has(k)?' <i class="tri" style="position:static">▲</i>':""}</b><span class="eng">${esc(t(k))}</span></button>`).join("")}</div>`}
+ ${rowsHTML([[["Mouse1",1.665],["Mouse2",1.665]],[["Mouse3",3.4]],[["Mouse5",3.4]],[["Mouse4",3.4]]])}</div>`}
 function render(){
  document.getElementById("board").innerHTML=`<div class="kb">${rowsHTML(R)}</div><div class="kb">${rowsHTML(NAV)}</div><div class="kb">${rowsHTML(NUM)}</div>${mouseHTML()}`;
- document.querySelectorAll(".k[data-k]").forEach(b=>{b.onmouseenter=b.onfocus=b.onclick=()=>detail(b.dataset.k)})}
+ document.querySelectorAll(".k[data-k]").forEach(b=>{b.onmouseenter=b.onfocus=()=>{if(!editing)detail(b.dataset.k)};b.onclick=()=>openEditor(b.dataset.k)})}
 function lineHTML(x){const col=x.c==="E"?"var(--E)":`var(--${x.c})`;return `<div class="line"><span class="combo">${esc(combo(x))}</span><span>${esc(x.l)}</span><span class="tag" style="background:${col}">${esc(x.c==="E"?"Game":CAT[x.c])}</span><span class="src">${esc(x.s)}</span>${x.n?`<span class="note">${esc(x.n)}</span>`:""}</div>`}
 function detail(k){
  document.querySelectorAll(".k.sel").forEach(e=>e.classList.remove("sel"));document.querySelectorAll(`.k[data-k="${CSS.escape(k)}"]`).forEach(e=>e.classList.add("sel"));
@@ -192,10 +210,64 @@ function all(){
  const ub={};for(const x of D.un)(ub[x.s]=ub[x.s]||[]).push(x.l);
  document.getElementById("unbound").innerHTML=Object.entries(ub).map(([s,ls])=>`<li><b>${esc(s)}</b>: ${esc(ls.join(", "))}</li>`).join("")+'<li><b>Mouse wheel with a modifier</b> (Personal Adjustable Waypoint): hold <kbd>Ctrl</kbd> or <kbd>Alt</kbd> and scroll to change pin set or icon, if set in its MCM page.</li>';
  document.getElementById("listbody").innerHTML=Object.entries(CAT).filter(([c])=>D.b.some(x=>x.c===c)).map(([c,n])=>`<div class="cat"><h3><i style="background:var(--${c})"></i>${n}</h3>`+D.b.filter(x=>x.c===c).map(x=>`<div class="line"><span class="combo">${esc(combo(x))}</span><span>${esc(x.l)}</span><span class="src">${esc(x.s)}</span>${x.n?`<span class="note">${esc(x.n)}</span>`:""}</div>`).join("")+"</div>").join("");
- document.getElementById("detail").innerHTML='<h3>Pick a key</h3><div class="src">Hover or tap any key to see everything bound to it.</div>';
- render()}
+ render();
+ if(editing)openEditor(editing,true);else document.getElementById("detail").innerHTML='<h3>Pick a key</h3><div class="src">Hover a key to see what is bound to it. Click it to change that.</div>';
+ const n=S.dm.size+S.da.size;document.getElementById("changes").innerHTML=n?`<span class="dirty">${n} unsaved change${n>1?"s":""}</span>`:"No changes";
+ const ex=document.getElementById("export");ex.disabled=!n||S.src!=="files";ex.title=S.src!=="files"?"Load your own files to export":"";document.getElementById("undo").disabled=!n}
 const st=document.getElementById("status");
-function load(mcm,user,label){compute(parseMCM(mcm||""),parseUser(user||""));all();st.textContent=label}
+let S={vals:{},binds:[],mcm:null,user:null,src:"example",dm:new Set(),da:new Set()},editing=null;
+function load(mcm,user,label,src){S={vals:parseMCM(mcm||""),binds:parseUser(user||""),mcm,user,src:src||"files",dm:new Set(),da:new Set()};compute(S.vals,S.binds);all();st.textContent=label}
+function refresh(){compute(S.vals,S.binds);all()}
+const DIKR=Object.fromEntries(Object.entries(DIK).map(([c,k])=>[k,+c]));
+const ENGR=k=>{if(/^Mouse\d$/.test(k))return "mouse"+k.slice(5);const m=k.match(/^Num(\d)$/);if(m)return "kNUMPAD"+m[1];if(/^(F\d{1,2}|[A-Z0-9])$/.test(k))return "k"+k;const n=Object.keys(KN).find(x=>KN[x]===k);return n?"k"+n:null};
+function catalog(){
+ const out=DB.m.map(x=>({t:"m",id:x.p,l:x.l,s:x.s,c:x.c,mo:x.mo,md:x.md}));
+ for(const x of D.b)if(x.c==="O")out.push({t:"m",id:x.p,l:x.l,s:x.s,c:"O"});
+ for(const [a,c] of Object.entries(DB.c))out.push({t:"a",id:a,l:c[0],s:c[2],c:c[1]});
+ for(const [a,l] of Object.entries(DB.a))out.push({t:"a",id:a,l,s:"Game",c:"E"});
+ return out}
+function where(it){const x=it.t==="m"?D.b.find(y=>y.p===it.id):(D.b.find(y=>y.a===it.id&&!y.sec)||D.e.find(y=>y.a===it.id&&!y.sec));return x?combo(x):"not bound"}
+function openEditor(k,keep){
+ editing=k;document.querySelectorAll(".k.sel").forEach(e=>e.classList.remove("sel"));document.querySelectorAll(`.k[data-k="${CSS.escape(k)}"]`).forEach(e=>e.classList.add("sel"));
+ const cur=D.b.filter(x=>x.k===k).map(x=>({...x})).concat(D.e.filter(x=>x.k===k).map(x=>({...x,m:"",d:"",s:"Game bind",c:"E",n:""})));
+ const ok=DIKR[k]!=null||ENGR(k);const el=document.getElementById("detail");
+ const q=keep&&document.getElementById("q")?document.getElementById("q").value:"",mo=keep&&document.getElementById("mo")?document.getElementById("mo").value:"0",md=keep&&document.getElementById("md")?document.getElementById("md").value:"0";
+ el.innerHTML=`<div class="ed"><div class="top2"><h3>${esc(SHOW[k]||k)}</h3><button class="rm" id="close">Done</button></div>
+ <div>${cur.map((x,i)=>`<div class="cur"><span class="combo">${esc(combo(x))}</span><span>${esc(x.l)}</span><span class="src">${esc(x.s)}</span>${x.sec?'<span class="src">(second key, change it in game)</span>':`<button class="rm" data-i="${i}">Remove</button>`}</div>`).join("")||'<div class="src">Nothing bound to this key.</div>'}</div>
+ ${ok?`<div class="opts"><b>Add an action</b><label>Modifier <select id="mo">${["None","Shift","Ctrl","Alt"].map((n,i)=>`<option value="${i}"${+mo===i?" selected":""}>${n}</option>`).join("")}</select></label><label>Press <select id="md">${["Tap","Double-tap","Hold"].map((n,i)=>`<option value="${i}"${+md===i?" selected":""}>${n}</option>`).join("")}</select></label><span class="src">Modifier and press only apply to mod hotkeys that offer them.</span></div>
+ <input id="q" type="search" placeholder="Search actions, e.g. pin, laser, reload" autocomplete="off" value="${esc(q)}"><ul class="res" id="res"></ul>`:'<div class="src">The game can\'t bind this key.</div>'}</div>`;
+ el.querySelector("#close").onclick=()=>{editing=null;all()};
+ el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>{const x=cur[+b.dataset.i];if(x.p){S.vals[x.p]="-1";S.dm.add(x.p)}else{S.binds=S.binds.filter(([a,,s])=>!(a===x.a&&!s));S.da.add(x.a)}refresh()});
+ if(!ok)return;
+ const inp=el.querySelector("#q"),res=el.querySelector("#res"),items=catalog();
+ const show=()=>{const ws=inp.value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits=items.filter(it=>ws.every(w=>(it.l+" "+it.s+" "+it.id).toLowerCase().includes(w))).slice(0,40);
+  res.innerHTML=hits.map((it,i)=>`<li><button data-h="${i}"><span>${esc(it.l)}<br><small>${esc(it.s)}${it.mo?" · modifier":""}${it.md?" · hold / double-tap":""}</small></span><span class="now">${esc(where(it))}</span></button></li>`).join("")||'<li class="src" style="padding:8px">No match.</li>';
+  res.querySelectorAll("[data-h]").forEach(b=>b.onclick=()=>assign(hits[+b.dataset.h],k))};
+ inp.oninput=show;show();if(!keep)el.scrollIntoView({block:"nearest"})}
+function assign(it,k){
+ const mo=+document.getElementById("mo").value,md=+document.getElementById("md").value;
+ if(it.t==="m"){const v=DIKR[k];if(v==null)return;S.vals[it.id]=String(v);S.dm.add(it.id);
+  if(it.mo){S.vals[it.mo]=String(mo);S.dm.add(it.mo)}if(it.md){S.vals[it.md]=String(md);S.dm.add(it.md)}}
+ else{const n=ENGR(k);if(!n)return;S.binds=S.binds.filter(([a,,s])=>!(a===it.id&&!s));S.binds.push([it.id,n,false]);S.da.add(it.id)}
+ refresh()}
+function patchMCM(t){const nl=t.includes("\r\n")?"\r\n":"\n",L=t.split(/\r?\n/),seen=new Set();let sec=null;
+ for(let i=0;i<L.length;i++){const s=L[i].match(/^\[(.+)\]/);if(s){sec=s[1];continue}if(sec!=="mcm")continue;
+  const m=L[i].match(/^(\s*)([^=;\[]+?)(\s*=\s*)(.*?)\s*$/);if(m&&S.dm.has(m[2])){L[i]=m[1]+m[2]+m[3]+S.vals[m[2]];seen.add(m[2])}}
+ const add=[...S.dm].filter(p=>!seen.has(p)).map(p=>"        "+p+" = "+S.vals[p]);
+ if(add.length){const i=L.findIndex(l=>/^\[mcm\]/.test(l));if(i>=0)L.splice(i+1,0,...add);else L.push("[mcm]",...add)}
+ return L.join(nl)}
+function patchUser(t){const nl=t.includes("\r\n")?"\r\n":"\n";
+ const L=t.split(/\r?\n/).filter(l=>{const a=l.trim().split(/\s+/);return !((a[0]==="bind"||a[0]==="unbind")&&S.da.has(a[1]))});
+ const add=[...S.da].map(a=>{const b=S.binds.find(([x,,s])=>x===a&&!s);return b?`bind ${a} ${b[1]}`:`unbind ${a}`});
+ const i=L.map(l=>/^\s*bind\s/.test(l)).lastIndexOf(true);L.splice(i>=0?i+1:L.length,0,...add);return L.join(nl)}
+let DL=null;if(window.claude&&window.claude.use)window.claude.use("downloads").then(x=>{DL=x},()=>{});
+async function download(name,text){if(DL){try{await DL.save({filename:name,data:text})}catch(e){st.textContent=(e&&e.code==="declined"?"Download cancelled: ":"Couldn't save ")+name}return}download0(name,text)}
+function download0(name,text){const u=URL.createObjectURL(new Blob([text],{type:"text/plain"})),a=document.createElement("a");a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+document.getElementById("export").onclick=()=>{if(S.mcm&&S.dm.size)download("axr_options.ltx",patchMCM(S.mcm));if(S.user&&S.da.size)download("user.ltx",patchUser(S.user));
+ const miss=[S.dm.size&&!S.mcm?"MCM hotkeys (load axr_options.ltx to export them)":"",S.da.size&&!S.user?"game binds (load user.ltx to export them)":""].filter(Boolean);st.textContent=miss.length?"Not exported: "+miss.join("; "):"Exported. Close the game and Mod Organizer, back up the old files, then replace them."};
+document.getElementById("undo").onclick=()=>load(S.mcm,S.user,st.textContent,S.src);
+addEventListener("beforeunload",e=>{if(S.dm.size+S.da.size&&S.src==="files")e.preventDefault()});
 const LS="gamma-keybinds-files";
 function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
 async function readFiles(fs){
@@ -205,11 +277,11 @@ async function readFiles(fs){
  const prev=(()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}})();
  mcm=mcm??prev.mcm??null;user=user??prev.user??null;
  save({mcm,user});
- load(mcm,user,"Showing your files"+(mcm?"":" (no MCM file yet: only game binds)")+(user?"":" (no user.ltx yet: only MCM hotkeys)"))}
+ editing=null;load(mcm,user,"Showing your files"+(mcm?"":" (no MCM file yet: only game binds)")+(user?"":" (no user.ltx yet: only MCM hotkeys)"))}
 const inp=document.getElementById("files");
 document.getElementById("pick").onclick=()=>inp.click();
 inp.onchange=()=>{readFiles([...inp.files]);inp.value=""};
-document.getElementById("example").onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}load(X.ex.mcm,X.ex.user,"Showing GAMMA's default binds")};
+document.getElementById("example").onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}editing=null;load(X.ex.mcm,X.ex.user,"Showing GAMMA's default binds","example")};
 const dz=document.getElementById("drop");
 dz.ondragover=e=>{e.preventDefault();dz.classList.add("drag")};dz.ondragleave=()=>dz.classList.remove("drag");
 dz.ondrop=e=>{e.preventDefault();dz.classList.remove("drag");readFiles([...e.dataTransfer.files])};
@@ -217,7 +289,7 @@ const wrap=document.querySelector(".wrap");
 function fit(){const W=wrap.clientWidth,wide=W>=1000;wrap.style.setProperty("--u",Math.min(72,Math.floor(wide?W/27.8:W/16))+"px")}
 const ro=new ResizeObserver(fit);ro.observe(wrap);fit();
 const saved=(()=>{try{return JSON.parse(localStorage.getItem(LS))}catch(e){return null}})();
-saved&&(saved.mcm||saved.user)?load(saved.mcm,saved.user,"Showing your files (remembered)"):load(X.ex.mcm,X.ex.user,"Showing GAMMA's default binds");
+saved&&(saved.mcm||saved.user)?load(saved.mcm,saved.user,"Showing your files (remembered)"):load(X.ex.mcm,X.ex.user,"Showing GAMMA's default binds","example");
 }
 </script>
 </body>
