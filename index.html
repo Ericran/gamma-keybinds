@@ -63,7 +63,12 @@ main.band{max-width:1800px}
 .card{border:1px solid var(--keyb);background:var(--key);padding:14px 16px;border-radius:5px}
 .card p{margin:0 0 8px;color:var(--mute);font-size:15px}
 .card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
-.list h3{font:800 18px "Barlow Condensed",sans-serif;margin:16px 0 4px;display:flex;align-items:center;gap:8px}
+#listbody{columns:3 320px;column-gap:28px}
+#listbody .cat{break-inside:avoid;margin-bottom:14px}
+#listbody .line{display:grid;grid-template-columns:minmax(96px,auto) 1fr;gap:0 10px;padding:3px 0;font-size:15px}
+#listbody .line .src{grid-column:2;font-size:13px;margin-top:-2px}
+#listbody .line .note{grid-column:2;font-size:12px}
+.list h3{font:800 18px "Barlow Condensed",sans-serif;margin:0 0 4px;padding-bottom:4px;border-bottom:3px solid var(--keyb);display:flex;align-items:center;gap:8px}
 .list h3 i{width:12px;height:12px;border-radius:2px}
 kbd{font:700 13px "Barlow Condensed",sans-serif;border:1px solid var(--keyb);border-bottom-width:2px;border-radius:3px;padding:1px 5px;background:var(--bg)}
 .load{margin-top:16px;border:2px dashed var(--keyb);border-radius:6px;padding:14px 16px;background:var(--key)}
@@ -182,7 +187,7 @@ function all(){
  document.getElementById("shared").innerHTML=SH.sort((a,b)=>(a.some(ctx)?1:0)-(b.some(ctx)?1:0)).map(a=>`<li><kbd>${esc(combo(a[0]).replace(/ \(.*\)$/,""))}</kbd>${a[0].d?` ${a[0].d==="hold"?"hold":"double-tap"}`:""}: ${a.map(x=>`${esc(x.l)} <span class="src">(${esc(x.s)}${x.n?", "+esc(x.n):""})</span>`).join(" + ")}</li>`).join("")||"<li>None.</li>";
  const ub={};for(const x of D.un)(ub[x.s]=ub[x.s]||[]).push(x.l);
  document.getElementById("unbound").innerHTML=Object.entries(ub).map(([s,ls])=>`<li><b>${esc(s)}</b>: ${esc(ls.join(", "))}</li>`).join("")+'<li><b>Mouse wheel with a modifier</b> (Personal Adjustable Waypoint): hold <kbd>Ctrl</kbd> or <kbd>Alt</kbd> and scroll to change pin set or icon, if set in its MCM page.</li>';
- document.getElementById("listbody").innerHTML=Object.entries(CAT).filter(([c])=>D.b.some(x=>x.c===c)).map(([c,n])=>`<h3><i style="background:var(--${c})"></i>${n}</h3>`+D.b.filter(x=>x.c===c).map(lineHTML).join("")).join("");
+ document.getElementById("listbody").innerHTML=Object.entries(CAT).filter(([c])=>D.b.some(x=>x.c===c)).map(([c,n])=>`<div class="cat"><h3><i style="background:var(--${c})"></i>${n}</h3>`+D.b.filter(x=>x.c===c).map(x=>`<div class="line"><span class="combo">${esc(combo(x))}</span><span>${esc(x.l)}</span><span class="src">${esc(x.s)}</span>${x.n?`<span class="note">${esc(x.n)}</span>`:""}</div>`).join("")+"</div>").join("");
  document.getElementById("detail").innerHTML='<h3>Pick a key</h3><div class="src">Hover or tap any key to see everything bound to it.</div>';
  render()}
 const st=document.getElementById("status");
