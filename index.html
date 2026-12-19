@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAMMA keybind map</title>
+<meta name="claude:search" content="A keyboard and mouse map of every hotkey in a S.T.A.L.K.E.R. G.A.M.M.A. install, built from the files a player loads, colour-coded by category. Hover or tap a key to see which mods use it, with Shift, Ctrl, Alt, hold and double-tap marked. Lists keys shared by more than one action and a full bind list. Similar to a keybind cheat sheet or controls infographic.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#e7e4da,#161812);--ink:light-dark(#1b1d17,#e9e6db);--mute:light-dark(#5d5f55,#9c9d91);
+ --key:light-dark(#f6f4ee,#24271f);--keyb:light-dark(#c9c5b8,#3a3e33);--empty:light-dark(#dedad0,#1c1f18);
+ --acc:#d8432a;
+ --X:#0f8b8d;--W:#c62f2f;--G:#3d7a3a;--P:#2f5fb3;--C:#8a7a1c;--H:#8a3f9a;--M:#c26a1a;--L:#b0306a;--O:#5a6670;--E:light-dark(#8b8d82,#6f7166)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,40px);padding-inline:max(4vw,16px);max-width:1400px;margin:auto}
+h1{font:800 clamp(34px,5vw,52px)/1.02 "Barlow Condensed",Impact,sans-serif;margin:0 0 10px}
+h2{font:800 26px/1.1 "Barlow Condensed",Impact,sans-serif;margin:0 0 12px}
+header p{max-width:68ch;margin:0;color:var(--mute)}
+header{border-top:6px solid var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--keyb);background:var(--key);color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer;border-radius:4px}
+.chip i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.chip[aria-pressed=false]{opacity:.4}
+.chip:focus-visible,.k:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mute);margin-bottom:14px}
+.b{display:inline-block;font:700 11px/1 Barlow,sans-serif;padding:3px 5px;border-radius:3px;background:var(--ink);color:var(--bg);margin-right:4px;vertical-align:1px}
+.warn{color:var(--acc);font-weight:800}
+.wrap{--u:48px;--g:calc(var(--u)*.07)}
+main.band{max-width:1800px}
+.board{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.35);align-items:flex-start}
+.kb{display:grid;gap:var(--g)}
+.row{display:flex;gap:var(--g)}
+.k{position:relative;width:calc(var(--w,1)*var(--u) + (var(--w,1) - 1)*var(--g));height:calc(var(--u)*1.25);background:var(--empty);border:1px solid var(--keyb);border-radius:4px;padding:3px 4px;text-align:left;font:max(9px,calc(var(--u)*.17))/1.12 Barlow,sans-serif;color:var(--ink);cursor:pointer;overflow:hidden}
+.k.gap{visibility:hidden}
+.k.on{background:var(--key);border-top:4px solid var(--cat)}
+.k.sel{outline:3px solid var(--ink);outline-offset:1px}
+.k b{display:block;font:700 max(11px,calc(var(--u)*.22)) "Barlow Condensed",sans-serif;margin-bottom:1px}
+.k span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:max(9px,calc(var(--u)*.16));line-height:1.12;overflow:hidden;margin-top:1px}
+.k em.b{font-size:max(8px,calc(var(--u)*.14));padding:0 2px;margin-right:2px;font-style:normal}
+.k .more{color:var(--mute);font-size:max(8px,calc(var(--u)*.14))}
+.k span::before{content:"";display:inline-block;width:6px;height:6px;margin-right:3px;background:var(--c);border-radius:1px}
+.k .eng{color:var(--mute)}
+.k .eng::before{display:none}
+.k .tri{position:absolute;top:3px;right:5px;color:var(--acc);font-weight:800}
+.blk{display:grid;gap:5px;align-content:start}
+.mouse{width:calc(var(--u)*3.4)}
+.mouse .k{height:auto;min-height:calc(var(--u)*.8)}
+.mouse svg{width:100%;height:auto}
+.detail{margin-top:18px;border:1px solid var(--keyb);background:var(--key);padding:14px 16px;border-radius:5px;min-height:90px}
+.detail h3{margin:0 0 8px;font:800 20px "Barlow Condensed",sans-serif}
+.line{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;padding:4px 0;border-top:1px solid var(--keyb)}
+.line:first-of-type{border-top:0}
+.combo{font:700 14px "Barlow Condensed",sans-serif;min-width:110px}
+.src{color:var(--mute);font-size:14px}
+.tag{font-size:12px;padding:1px 6px;border-radius:3px;color:#fff}
+.note{font-size:13px;color:var(--acc);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{border:1px solid var(--keyb);background:var(--key);padding:14px 16px;border-radius:5px}
+.card p{margin:0 0 8px;color:var(--mute);font-size:15px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.list h3{font:800 18px "Barlow Condensed",sans-serif;margin:16px 0 4px;display:flex;align-items:center;gap:8px}
+.list h3 i{width:12px;height:12px;border-radius:2px}
+kbd{font:700 13px "Barlow Condensed",sans-serif;border:1px solid var(--keyb);border-bottom-width:2px;border-radius:3px;padding:1px 5px;background:var(--bg)}
+.load{margin-top:16px;border:2px dashed var(--keyb);border-radius:6px;padding:14px 16px;background:var(--key)}
+.load.drag{border-color:var(--acc)}
+.load ol{margin:6px 0 10px;padding-left:20px;font-size:15px}.load li{margin:3px 0}
+.load code{font:13px Consolas,monospace;background:var(--bg);padding:1px 4px;border-radius:3px}
+.btn{min-height:44px;padding:0 16px;border-radius:4px;border:0;background:var(--acc);color:#fff;font:700 15px Barlow,sans-serif;cursor:pointer}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--keyb)}
+.status{font-size:14px;color:var(--mute);margin-left:8px}
+@media(prefers-reduced-motion:no-preference){.k{transition:background .15s}}
+</style>
+</head>
+<body>
+<header class="band">
+<h1>G.A.M.M.A keybind map</h1>
+<p>Every hotkey in a G.A.M.M.A install: mod hotkeys from MCM, xrRazom's co-op keys, and the game binds GAMMA's mods use. Grey labels are the game's own binds. Hover or tap a key for details.</p>
+<div class="load" id="drop">
+<b>See your own binds</b>
+<ol>
+<li>MCM hotkeys: <code>&lt;GAMMA folder&gt;\mods\G.A.M.M.A. MCM values - Rename to keep your personal changes\gamedata\configs\axr_options.ltx</code> (if you renamed that mod, look in the renamed one; if <code>&lt;GAMMA folder&gt;\overwrite\gamedata\configs\axr_options.ltx</code> exists, use that instead)</li>
+<li>Game binds: <code>&lt;Anomaly folder&gt;\appdata\user.ltx</code></li>
+</ol>
+<input type="file" id="files" accept=".ltx,text/plain" multiple hidden>
+<button class="btn" id="pick">Choose both files</button>
+<button class="btn alt" id="example">Show the example</button>
+<span class="status" id="status"></span>
+<div class="src" style="margin-top:6px">Or drop them here. Nothing leaves your browser; the files are only read on this page.</div>
+</div>
+<div class="chips" id="chips"></div>
+<div class="legend"><span><span class="b">Shift</span><span class="b">Ctrl</span><span class="b">Alt</span>modifier +</span><span><span class="b">hold</span>hold the key</span><span><span class="b">2×</span>double-tap</span><span><span class="warn">▲</span> more than one action on the same input</span></div>
+</header>
+<main class="band" style="padding-top:0">
+<div class="wrap"><div class="board" id="board"></div></div>
+<div class="detail" id="detail" aria-live="polite"><h3>Pick a key</h3><div class="src">Hover or tap any key to see everything bound to it.</div></div>
+</main>
+<section class="band grid">
+<div class="card"><h2>Shared inputs</h2><p>These fire more than one action from the same press, unless the note says it only applies somewhere specific.</p><ul id="shared"></ul></div>
+<div class="card"><h2>Not bound yet</h2><p>Known hotkeys with no key. Set them in MCM or Settings → Controls.</p><ul id="unbound"></ul></div>
+</section>
+<section class="band list" id="list"><h2>Full bind list</h2><div id="listbody"></div></section>
+<script>
+{
+const X={"db": {"m": [{"p": "3d_scopes/laser_controls/laser_key", "l": "Laser on/off", "s": "3DSS for GAMMA", "c": "W", "n": "", "mo": "3d_scopes/laser_controls/laser_source_modifier", "md": ""}, {"p": "laser_settings/config_key", "l": "Laser settings panel", "s": "Laser Settings", "c": "W", "n": "", "mo": "laser_settings/config_modifier", "md": ""}, {"p": "lower_weapon_sprint/keybind", "l": "Lower weapon", "s": "Lower Weapon Sprint", "c": "W", "n": "", "mo": "lower_weapon_sprint/modifier", "md": "lower_weapon_sprint/mode"}, {"p": "3d_scopes/magnifier_switch/switch_bind", "l": "Magnifier switch", "s": "3DSS for GAMMA", "c": "W", "n": "", "mo": "3d_scopes/magnifier_switch/modifier", "md": "3d_scopes/magnifier_switch/press_type"}, {"p": "3d_scopes/mark_switch/keybind", "l": "Reticle: next", "s": "3DSS for GAMMA", "c": "W", "n": "", "mo": "3d_scopes/mark_switch/modifier", "md": "3d_scopes/mark_switch/press_type"}, {"p": "3d_scopes/mark_switch/keybind_reverse", "l": "Reticle: previous", "s": "3DSS for GAMMA", "c": "W", "n": "", "mo": "3d_scopes/mark_switch/modifier_reverse", "md": "3d_scopes/mark_switch/press_type_reverse"}, {"p": "3d_scopes/camo_system/camo_keybind", "l": "Weapon camo wheel", "s": "3DSS for GAMMA", "c": "W", "n": "", "mo": "3d_scopes/camo_system/camo_modifier", "md": "3d_scopes/camo_system/camo_press_type"}, {"p": "free_zoom/key_bind_toggle", "l": "Free zoom on/off", "s": "3DSS for GAMMA", "c": "W", "n": "", "mo": "", "md": ""}, {"p": "toggle_scope/key_bind_toggle", "l": "Attach / switch scope", "s": "Toggle Scope", "c": "W", "n": "", "mo": "", "md": ""}, {"p": "scop/keybind_add", "l": "Scope view: weapon further", "s": "3DSS scope FOV", "c": "W", "n": "", "mo": "scop/modifier", "md": ""}, {"p": "scop/keybind_subtract", "l": "Scope view: weapon closer", "s": "3DSS scope FOV", "c": "W", "n": "", "mo": "scop/modifier", "md": ""}, {"p": "scop/keybind_reset", "l": "Scope view: reset", "s": "3DSS scope FOV", "c": "W", "n": "", "mo": "scop/modifier", "md": ""}, {"p": "weapon_cover_tilt/manual_tilt_key_bind", "l": "Manual weapon tilt", "s": "Weapon Cover Tilt", "c": "W", "n": "", "mo": "", "md": ""}, {"p": "rax_ammo_check/keybind", "l": "Ammo check", "s": "Ammo Check", "c": "W", "n": "", "mo": "rax_ammo_check/modifier", "md": "rax_ammo_check/mode"}, {"p": "exo_power/keybind", "l": "Exo PSU power", "s": "Powered Exos", "c": "G", "n": "", "mo": "exo_power/modifier", "md": ""}, {"p": "body_health_system/hud_toggle_key_bind", "l": "Health HUD on/off", "s": "GAMMA Medications", "c": "P", "n": "", "mo": "", "md": ""}, {"p": "glowsticks/keybind", "l": "Glowstick", "s": "HD Glowsticks", "c": "G", "n": "", "mo": "glowsticks/modifier", "md": "glowsticks/mode"}, {"p": "dotmarks/dmarksec/bind_sec_interact", "l": "Secondary interact", "s": "Interaction Dot Marks", "c": "G", "n": "", "mo": "dotmarks/dmarksec/modk_sec_interact", "md": "dotmarks/dmarksec/imod_sec_interact"}, {"p": "dotmarks/dmarkadv/bind_toggle_marks", "l": "Interaction marks on/off", "s": "Interaction Dot Marks", "c": "G", "n": "", "mo": "dotmarks/dmarkadv/modk_toggle_marks", "md": ""}, {"p": "fddar/headgear_anm/keybind", "l": "Gas mask on/off", "s": "FDDA Redone", "c": "G", "n": "", "mo": "fddar/headgear_anm/modifier", "md": "fddar/headgear_anm/mode"}, {"p": "fddar/outfit_anm/keybind", "l": "Check outfit", "s": "FDDA Redone", "c": "G", "n": "", "mo": "fddar/outfit_anm/modifier", "md": "fddar/outfit_anm/mode"}, {"p": "patches_by_hotkey/key", "l": "Attach patches", "s": "Attach Patches with hotkey", "c": "G", "n": "", "mo": "", "md": ""}, {"p": "auto_looter/looter_key", "l": "Autoloot", "s": "Autolooter", "c": "G", "n": "", "mo": "", "md": ""}, {"p": "drop_and_disassemble_item/key_drop", "l": "Drop hovered item", "s": "Drop Disassemble On Press", "c": "G", "n": "inventory only", "mo": "", "md": ""}, {"p": "drop_and_disassemble_item/key_disa", "l": "Disassemble hovered item", "s": "Drop Disassemble On Press", "c": "G", "n": "inventory only", "mo": "", "md": ""}, {"p": "dit/d_key", "l": "Disassemble item", "s": "Disassembly Item Tweaks", "c": "G", "n": "inventory only", "mo": "", "md": ""}, {"p": "dit/b_key", "l": "Disassemble all", "s": "Disassembly Item Tweaks", "c": "G", "n": "inventory only", "mo": "", "md": ""}, {"p": "nerfs/nerfpresets/kb_preset1", "l": "Radio preset 1", "s": "New Extensible RF Sources", "c": "G", "n": "", "mo": "nerfs/nerfpresets/mk_preset1", "md": ""}, {"p": "nerfs/nerfpresets/kb_preset2", "l": "Radio preset 2", "s": "New Extensible RF Sources", "c": "G", "n": "", "mo": "nerfs/nerfpresets/mk_preset2", "md": ""}, {"p": "nerfs/nerfpresets/kb_preset3", "l": "Radio preset 3", "s": "New Extensible RF Sources", "c": "G", "n": "", "mo": "nerfs/nerfpresets/mk_preset3", "md": ""}, {"p": "nerfs/nerfpresets/kb_preset4", "l": "Radio preset 4", "s": "New Extensible RF Sources", "c": "G", "n": "", "mo": "nerfs/nerfpresets/mk_preset4", "md": ""}, {"p": "nerfs/nerfpresets/kb_preset5", "l": "Radio preset 5", "s": "New Extensible RF Sources", "c": "G", "n": "", "mo": "nerfs/nerfpresets/mk_preset5", "md": ""}, {"p": "nerfs/nerfpresets/kb_preset6", "l": "Radio preset 6", "s": "New Extensible RF Sources", "c": "G", "n": "", "mo": "nerfs/nerfpresets/mk_preset6", "md": ""}, {"p": "nerfs/nerfpresets/kb_preset7", "l": "Radio preset 7", "s": "New Extensible RF Sources", "c": "G", "n": "", "mo": "nerfs/nerfpresets/mk_preset7", "md": ""}, {"p": "nerfs/nerfpresets/kb_preset8", "l": "Radio preset 8", "s": "New Extensible RF Sources", "c": "G", "n": "", "mo": "nerfs/nerfpresets/mk_preset8", "md": ""}, {"p": "nerfs/nerfpresets/kb_preset9", "l": "Radio preset 9", "s": "New Extensible RF Sources", "c": "G", "n": "", "mo": "nerfs/nerfpresets/mk_preset9", "md": ""}, {"p": "rax_mmt/keybind", "l": "Minimap on/off", "s": "Minimap Toggle", "c": "P", "n": "", "mo": "rax_mmt/modifier", "md": "rax_mmt/mode"}, {"p": "pawsys/pawbinds/bind_cartmode", "l": "Cartography mode", "s": "Personal Adjustable Waypoint", "c": "P", "n": "", "mo": "pawsys/pawbinds/modk_cartmode", "md": ""}, {"p": "pawsys/pawbinds/bind_wptoggle", "l": "Waypoint on/off", "s": "Personal Adjustable Waypoint", "c": "P", "n": "", "mo": "pawsys/pawbinds/modk_wptoggle", "md": ""}, {"p": "pawsys/pawbinds/bind_wp_target_obj", "l": "Waypoint on target", "s": "Personal Adjustable Waypoint", "c": "P", "n": "", "mo": "pawsys/pawbinds/modk_wp_target_obj", "md": ""}, {"p": "pawsys/pawbinds/bind_quickpin", "l": "Quick pin", "s": "Personal Adjustable Waypoint", "c": "P", "n": "", "mo": "pawsys/pawbinds/modk_quickpin", "md": ""}, {"p": "pawsys/pawbinds/bind_pin_target_obj", "l": "Pin on target", "s": "Personal Adjustable Waypoint", "c": "P", "n": "", "mo": "pawsys/pawbinds/modk_pin_target_obj", "md": ""}, {"p": "pawsys/pawbinds/bind_ico_next", "l": "Next pin icon", "s": "Personal Adjustable Waypoint", "c": "P", "n": "", "mo": "pawsys/pawbinds/modk_ico_next", "md": ""}, {"p": "pawsys/pawbinds/bind_set_next", "l": "Next pin set", "s": "Personal Adjustable Waypoint", "c": "P", "n": "", "mo": "pawsys/pawbinds/modk_set_next", "md": ""}, {"p": "pawsys/pawbinds/bind_ico_prev", "l": "Previous pin icon", "s": "Personal Adjustable Waypoint", "c": "P", "n": "", "mo": "pawsys/pawbinds/modk_ico_prev", "md": ""}, {"p": "pawsys/pawbinds/bind_set_prev", "l": "Previous pin set", "s": "Personal Adjustable Waypoint", "c": "P", "n": "", "mo": "pawsys/pawbinds/modk_set_prev", "md": ""}, {"p": "skill_system/ui_keybind", "l": "Skills menu", "s": "Skill System", "c": "P", "n": "", "mo": "", "md": ""}, {"p": "haru_quick_action_wheel_mcm/controls/keybind", "l": "Quick action wheel", "s": "Quick Action Wheel", "c": "P", "n": "", "mo": "haru_quick_action_wheel_mcm/controls/modifier", "md": ""}, {"p": "pda_taskboard/taskboard_key", "l": "PDA taskboard", "s": "PDA Taskboard", "c": "P", "n": "", "mo": "", "md": ""}, {"p": "idiots/keybinds/readiness/cycle_readiness_key", "l": "Cycle readiness", "s": "Useful Idiots", "c": "C", "n": "", "mo": "", "md": "idiots/keybinds/readiness/cycle_readiness_mode"}, {"p": "idiots/keybinds/movement/cycle_movement_key", "l": "Cycle movement", "s": "Useful Idiots", "c": "C", "n": "", "mo": "", "md": "idiots/keybinds/movement/cycle_movement_mode"}, {"p": "idiots/keybinds/point/move_key", "l": "Move to point", "s": "Useful Idiots", "c": "C", "n": "", "mo": "", "md": "idiots/keybinds/point/move_mode"}, {"p": "idiots/keybinds/stance/cycle_stance_key", "l": "Cycle stance", "s": "Useful Idiots", "c": "C", "n": "", "mo": "", "md": "idiots/keybinds/stance/cycle_stance_mode"}, {"p": "idiots/keybinds/jobs/loot_corpses_key", "l": "Loot corpses", "s": "Useful Idiots", "c": "C", "n": "", "mo": "", "md": "idiots/keybinds/jobs/loot_corpses_mode"}, {"p": "fftd/gen/squad_tp_bind", "l": "Teleport squad to you", "s": "Fair Fast Travel", "c": "C", "n": "", "mo": "fftd/gen/squad_tp_mod", "md": ""}, {"p": "aol_hf/controls/bind_collision", "l": "Collision checks", "s": "Hideout Furniture", "c": "H", "n": "placing furniture", "mo": "", "md": ""}, {"p": "aol_hf/controls/bind_alignment", "l": "Alignment mode", "s": "Hideout Furniture", "c": "H", "n": "placing furniture", "mo": "", "md": ""}, {"p": "aol_hf/controls/bind_place_mode", "l": "Placement mode", "s": "Hideout Furniture", "c": "H", "n": "placing furniture", "mo": "", "md": ""}, {"p": "aol_hf/world_obj/bind_record", "l": "Record object", "s": "Hideout Furniture", "c": "H", "n": "placing furniture", "mo": "", "md": ""}, {"p": "aol_hf/debug/bind_creative_mode", "l": "Creative mode", "s": "Hideout Furniture (debug)", "c": "H", "n": "placing furniture", "mo": "", "md": ""}, {"p": "demonized_ledge_grabbing/keybind", "l": "Ledge grab", "s": "Ledge Grabbing", "c": "M", "n": "while jumping", "mo": "demonized_ledge_grabbing/modifier", "md": ""}, {"p": "varefined/varefined_main/comments_shouts_key", "l": "Voice line: comment", "s": "Voiced Actor Refined", "c": "M", "n": "", "mo": "", "md": ""}, {"p": "varefined/varefined_main/random_shouts_key", "l": "Voice line: random shout", "s": "Voiced Actor Refined", "c": "M", "n": "", "mo": "", "md": ""}, {"p": "clikrad_lut_switcher/cycle_key", "l": "Next LUT", "s": "CLIKRAD Cinematic Overhaul", "c": "L", "n": "", "mo": "", "md": ""}, {"p": "clikrad_lut_switcher/prev_key", "l": "Previous LUT", "s": "CLIKRAD Cinematic Overhaul", "c": "L", "n": "", "mo": "", "md": ""}, {"p": "clikrad_lut_switcher/toggle_key", "l": "LUT on/off", "s": "CLIKRAD Cinematic Overhaul", "c": "L", "n": "", "mo": "", "md": ""}, {"p": "clikrad_lut_switcher/ui_toggle_key", "l": "LUT window", "s": "CLIKRAD Cinematic Overhaul", "c": "L", "n": "", "mo": "", "md": ""}, {"p": "clikrad_lut_switcher/cam_toggle_key", "l": "Cinematic camera", "s": "CLIKRAD Cinematic Overhaul", "c": "L", "n": "", "mo": "", "md": ""}, {"p": "clikrad_lut_switcher/arms_toggle_key", "l": "Camera: hide arms", "s": "CLIKRAD Cinematic Overhaul", "c": "L", "n": "", "mo": "", "md": ""}, {"p": "clikrad_lut_switcher/lock_key", "l": "Camera: lock drift", "s": "CLIKRAD Cinematic Overhaul", "c": "L", "n": "", "mo": "", "md": ""}, {"p": "clikrad_lut_switcher/hud_attach_key", "l": "Camera: attach to HUD", "s": "CLIKRAD Cinematic Overhaul", "c": "L", "n": "", "mo": "", "md": ""}], "a": {"forward": "Forward", "back": "Back", "left": "Turn left", "right": "Turn right", "up": "Look up", "down": "Look down", "lstrafe": "Strafe left", "rstrafe": "Strafe right", "llookout": "Lean left", "rlookout": "Lean right", "jump": "Jump", "crouch": "Crouch", "accel": "Walk", "sprint_toggle": "Sprint", "inventory": "Inventory", "active_jobs": "PDA", "use": "Use", "wpn_1": "Knife", "wpn_2": "Pistol", "wpn_3": "Rifle", "wpn_4": "Grenade", "wpn_5": "Binoculars", "wpn_6": "Bolt", "show_detector": "Detector", "wpn_next": "Ammo type", "wpn_firemode_prev": "Fire mode −", "wpn_firemode_next": "Fire mode +", "cam_zoom_in": "Camera zoom in", "cam_zoom_out": "Camera zoom out", "torch": "Torch", "night_vision": "Night vision", "wpn_func": "Weapon function", "safemode": "Lower weapon", "quick_use_1": "Quick slot 1", "quick_use_2": "Quick slot 2", "quick_use_3": "Quick slot 3", "quick_use_4": "Quick slot 4", "quick_save": "Quick save", "quick_load": "Quick load", "wpn_reload": "Reload (engine)", "editor": "Editors", "screenshot": "Screenshot", "console": "Console", "quit": "Menu", "pause": "Pause", "wpn_fire": "Fire", "wpn_zoom": "Aim", "crouch_toggle": "Crouch toggle", "drop": "Drop weapon", "pda_map": "PDA map"}, "c": {"custom22": ["Reload / unjam", "W", "GAMMA Unjam Reload"], "custom21": ["Grenade launcher on/off", "W", "GAMMA Unjam Reload"], "custom24": ["Quick melee", "W", "GAMMA Close Quarter Combat"], "custom13": ["Silencer on/off", "W", "Old to New Ammo"], "custom19": ["Grenade quick-throw", "W", "GAMMA 3D PDA and Headlamp"], "custom14": ["Dosimeter", "G", "FDDA Redone"], "custom15": ["Unload all weapons", "G", "Nitpicker's Modpack", "inventory"], "custom6": ["Hide HUD", "P", "GAMMA 3D PDA and Headlamp"], "custom20": ["PDA map", "P", "GAMMA 3D PDA and Headlamp"], "custom17": ["Debug menu", "P", "GAMMA debug launcher"], "custom18": ["Companion wheel", "C", "GAMMA UI"], "custom1": ["Companions: combat mode", "C", "GAMMA UI", "older companion keys"], "custom2": ["Companions: movement mode", "C", "GAMMA UI", "older companion keys"], "custom3": ["Companions: move to point", "C", "GAMMA UI", "older companion keys"], "custom4": ["Companions: stealth mode", "C", "GAMMA UI", "older companion keys"], "custom5": ["Companions: loot mode", "C", "GAMMA UI", "older companion keys"], "xrr_voice_ptt": ["Voice chat: push to talk", "X", "xrRazom"], "xrr_tag": ["Ping tag", "X", "xrRazom"], "xrr_chat": ["Text chat", "X", "xrRazom"]}}, "ex": {"mcm": "3d_scopes/camo_system/camo_keybind = -1\n3d_scopes/camo_system/camo_modifier = 0\n3d_scopes/camo_system/camo_press_type = 0\n3d_scopes/laser_controls/laser_key = 38\n3d_scopes/laser_controls/laser_source_modifier = 1\n3d_scopes/magnifier_switch/modifier = 0\n3d_scopes/magnifier_switch/press_type = 1\n3d_scopes/magnifier_switch/switch_bind = 47\n3d_scopes/mark_switch/keybind = 13\n3d_scopes/mark_switch/keybind_reverse = 12\n3d_scopes/mark_switch/modifier = 0\n3d_scopes/mark_switch/modifier_reverse = 0\n3d_scopes/mark_switch/press_type = 0\n3d_scopes/mark_switch/press_type_reverse = 0\naol_hf/controls/bind_alignment = 58\naol_hf/controls/bind_collision = 15\naol_hf/controls/bind_place_mode = 199\naol_hf/debug/bind_creative_mode = 39\naol_hf/world_obj/bind_record = 40\nauto_looter/looter_key = 56\nbody_health_system/hud_toggle_key_bind = 35\nclikrad_lut_switcher/arms_toggle_key = 0\nclikrad_lut_switcher/cam_toggle_key = -1\nclikrad_lut_switcher/cycle_key = 181\nclikrad_lut_switcher/hud_attach_key = -1\nclikrad_lut_switcher/lock_key = 0\nclikrad_lut_switcher/prev_key = 55\nclikrad_lut_switcher/toggle_key = 74\nclikrad_lut_switcher/ui_toggle_key = -1\ndemonized_ledge_grabbing/keybind = 57\ndemonized_ledge_grabbing/modifier = 0\ndotmarks/dmarkadv/bind_toggle_marks = -1\ndotmarks/dmarksec/bind_sec_interact = 33\ndotmarks/dmarksec/imod_sec_interact = 2\ndotmarks/dmarksec/modk_sec_interact = 0\ndrop_and_disassemble_item/key_disa = 340\ndrop_and_disassemble_item/key_drop = 42\nexo_power/keybind = 35\nexo_power/modifier = 0\nfddar/headgear_anm/keybind = 209\nfddar/headgear_anm/mode = 2\nfddar/headgear_anm/modifier = 0\nfddar/outfit_anm/keybind = 20\nfddar/outfit_anm/mode = 0\nfddar/outfit_anm/modifier = 3\nfftd/gen/squad_tp_bind = 43\nfftd/gen/squad_tp_mod = 0\nfree_zoom/key_bind_toggle = 341\nglowsticks/keybind = 33\nglowsticks/mode = 2\nglowsticks/modifier = 0\nharu_quick_action_wheel_mcm/controls/keybind = 44\nharu_quick_action_wheel_mcm/controls/modifier = 1\nidiots/keybinds/jobs/loot_corpses_key = 76\nidiots/keybinds/jobs/loot_corpses_mode = 0\nidiots/keybinds/movement/cycle_movement_key = 80\nidiots/keybinds/movement/cycle_movement_mode = 0\nidiots/keybinds/point/move_key = 81\nidiots/keybinds/point/move_mode = 0\nidiots/keybinds/readiness/cycle_readiness_key = 79\nidiots/keybinds/readiness/cycle_readiness_mode = 0\nidiots/keybinds/stance/cycle_stance_key = 75\nidiots/keybinds/stance/cycle_stance_mode = 0\nlaser_settings/config_key = 38\nlaser_settings/config_modifier = 3\nlower_weapon_sprint/keybind = 38\nlower_weapon_sprint/mode = 0\nlower_weapon_sprint/modifier = 1\nnerfs/nerfpresets/kb_preset1 = 2\nnerfs/nerfpresets/kb_preset2 = 3\nnerfs/nerfpresets/kb_preset3 = 4\nnerfs/nerfpresets/kb_preset4 = 5\nnerfs/nerfpresets/kb_preset5 = 6\nnerfs/nerfpresets/kb_preset6 = 7\nnerfs/nerfpresets/kb_preset7 = 8\nnerfs/nerfpresets/kb_preset8 = 9\nnerfs/nerfpresets/kb_preset9 = 10\nnerfs/nerfpresets/mk_preset1 = 3\nnerfs/nerfpresets/mk_preset2 = 3\nnerfs/nerfpresets/mk_preset3 = 3\nnerfs/nerfpresets/mk_preset4 = 3\nnerfs/nerfpresets/mk_preset5 = 3\nnerfs/nerfpresets/mk_preset6 = 3\nnerfs/nerfpresets/mk_preset7 = 3\nnerfs/nerfpresets/mk_preset8 = 3\nnerfs/nerfpresets/mk_preset9 = 3\npatches_by_hotkey/key = 25\npawsys/pawbinds/bind_cartmode = 53\npawsys/pawbinds/bind_ico_next = 52\npawsys/pawbinds/bind_ico_prev = 51\npawsys/pawbinds/bind_pin_target_obj = 40\npawsys/pawbinds/bind_quickpin = 40\npawsys/pawbinds/bind_set_next = 52\npawsys/pawbinds/bind_set_prev = 51\npawsys/pawbinds/bind_wp_target_obj = 39\npawsys/pawbinds/bind_wptoggle = 39\npawsys/pawbinds/modk_cartmode = 0\npawsys/pawbinds/modk_ico_next = 0\npawsys/pawbinds/modk_ico_prev = 0\npawsys/pawbinds/modk_pin_target_obj = 3\npawsys/pawbinds/modk_quickpin = 0\npawsys/pawbinds/modk_set_next = 3\npawsys/pawbinds/modk_set_prev = 3\npawsys/pawbinds/modk_wp_target_obj = 3\npawsys/pawbinds/modk_wptoggle = 0\npda_taskboard/taskboard_key = -1\nrax_ammo_check/keybind = 33\nrax_ammo_check/mode = 0\nrax_ammo_check/modifier = 1\nrax_mmt/keybind = 53\nrax_mmt/mode = 0\nrax_mmt/modifier = 0\nscop/keybind_add = 78\nscop/keybind_reset = 14\nscop/keybind_subtract = -1\nscop/modifier = 1\nskill_system/ui_keybind = 37\ntoggle_scope/key_bind_toggle = 78\nvarefined/varefined_main/comments_shouts_key = 24\nvarefined/varefined_main/random_shouts_key = 40\nweapon_cover_tilt/manual_tilt_key_bind = 51", "user": "bind left kLEFT\nbind right kRIGHT\nbind up kUP\nbind down kDOWN\nbind jump kSPACE\nbind crouch kC\nbind accel kLCONTROL\nbind sprint_toggle kLSHIFT\nbind forward kW\nbind back kS\nbind lstrafe kA\nbind rstrafe kD\nbind llookout kQ\nbind rlookout kE\nbind cam_zoom_in kT\nbind cam_zoom_out kRBRACKET\nbind torch kL\nbind night_vision kN\nbind show_detector k6\nbind wpn_1 k1\nbind wpn_2 k2\nbind wpn_3 k3\nbind wpn_5 k4\nbind wpn_6 k5\nbind wpn_next kY\nbind wpn_fire mouse1\nbind wpn_zoom mouse2\nbind wpn_zoom_dec kKANJI\nbind wpn_reload kF10\nbind wpn_func kV\nbind wpn_firemode_prev k9\nbind wpn_firemode_next k0\nbind pause kPAUSE\nbind use kF\nbind screenshot kF12\nbind quit kESCAPE\nbind console kGRAVE\nbind inventory kI\nbind active_jobs kCAPITAL\nbind quick_use_1 kF1\nbind quick_use_2 kF2\nbind quick_use_3 kF3\nbind quick_use_4 kF4\nbind quick_save kF5\nbind quick_load kF9\nbind custom1 kNUMPAD1\nbind custom2 kNUMPAD2\nbind custom3 kNUMPAD3\nbind custom4 kNUMPAD4\nbind custom5 kNUMPAD5\nbind custom6 kNUMPADENTER\nbind custom13 k7\nbind custom14 k8\nbind custom15 kU\nbind custom17 kF7\nbind custom19 kG\nbind custom21 kLMENU\nbind custom22 kR\nbind custom23 kJ\nbind custom24 mouse3\nbind safemode kB\nbind editor kF11\nbind xrr_tag kX\nbind xrr_voice_ptt mouse4"}},DB=X.db;
+const CAT={X:"Co-op (xrRazom)",W:"Weapons & optics",G:"Gear & survival",P:"PDA, HUD & map",C:"Companions",H:"Hideout furniture",M:"Movement & character",L:"CLIKRAD LUTs & camera",O:"Other mods"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIK={1:"Esc",2:"1",3:"2",4:"3",5:"4",6:"5",7:"6",8:"7",9:"8",10:"9",11:"0",12:"-",13:"=",14:"Backspace",15:"Tab",16:"Q",17:"W",18:"E",19:"R",20:"T",21:"Y",22:"U",23:"I",24:"O",25:"P",26:"[",27:"]",28:"Enter",29:"LCtrl",30:"A",31:"S",32:"D",33:"F",34:"G",35:"H",36:"J",37:"K",38:"L",39:";",40:"'",41:"`",42:"LShift",43:"\\",44:"Z",45:"X",46:"C",47:"V",48:"B",49:"N",50:"M",51:",",52:".",53:"/",54:"RShift",55:"Num*",56:"LAlt",57:"Space",58:"Caps",59:"F1",60:"F2",61:"F3",62:"F4",63:"F5",64:"F6",65:"F7",66:"F8",67:"F9",68:"F10",69:"NumLock",71:"Num7",72:"Num8",73:"Num9",74:"Num-",75:"Num4",76:"Num5",77:"Num6",78:"Num+",79:"Num1",80:"Num2",81:"Num3",82:"Num0",83:"Num.",87:"F11",88:"F12",156:"NumEnter",157:"RCtrl",181:"Num/",184:"RAlt",197:"Pause",199:"Home",200:"Up",201:"PgUp",203:"Left",205:"Right",207:"End",208:"Down",209:"PgDn",210:"Ins",211:"Del",337:"Mouse1",338:"Mouse2",339:"Mouse3",340:"Mouse4",341:"Mouse5"};
+const KN={ESCAPE:"Esc",MINUS:"-",EQUALS:"=",BACK:"Backspace",TAB:"Tab",LBRACKET:"[",RBRACKET:"]",RETURN:"Enter",LCONTROL:"LCtrl",RCONTROL:"RCtrl",SEMICOLON:";",APOSTROPHE:"'",GRAVE:"`",LSHIFT:"LShift",RSHIFT:"RShift",BACKSLASH:"\\",COMMA:",",PERIOD:".",SLASH:"/",MULTIPLY:"Num*",LMENU:"LAlt",RMENU:"RAlt",SPACE:"Space",CAPITAL:"Caps",NUMLOCK:"NumLock",SUBTRACT:"Num-",ADD:"Num+",DECIMAL:"Num.",NUMPADENTER:"NumEnter",DIVIDE:"Num/",PAUSE:"Pause",HOME:"Home",UP:"Up",PRIOR:"PgUp",LEFT:"Left",RIGHT:"Right",END:"End",DOWN:"Down",NEXT:"PgDn",INSERT:"Ins",DELETE:"Del"};
+const kname=n=>{if(/^mouse\d$/i.test(n))return "Mouse"+n.slice(5);if(!/^k/.test(n))return null;const s=n.slice(1).toUpperCase();if(KN[s])return KN[s];let m=s.match(/^NUMPAD(\d)$/);if(m)return "Num"+m[1];if(/^(F\d{1,2}|[A-Z0-9])$/.test(s))return s;return null};
+const MODS=["","Shift","Ctrl","Alt"],MODE=["","2x","hold"];
+function parseMCM(t){const v={};let sec=null,any=false;for(const l of t.replace(/\r/g,"").split("\n")){const s=l.match(/^\[(.+)\]/);if(s){sec=s[1];any=true;continue}const m=l.match(/^\s*([^=;\[]+?)\s*=\s*(.*?)\s*$/);if(m&&(!any||sec==="mcm"))v[m[1]]=m[2]}return v}
+function parseUser(t){return t.replace(/\r/g,"").split("\n").map(l=>l.trim().split(/\s+/)).filter(a=>a[0]==="bind"&&a.length>=3).map(a=>[a[1],a[2]])}
+let D;
+function compute(vals,binds){
+ const b=[],e=[],un=[],known=new Set();
+ for(const x of DB.m){known.add(x.p);if(x.mo)known.add(x.mo);if(x.md)known.add(x.md);
+  const v=parseInt(vals[x.p]),k=DIK[v];
+  if(!k){if(x.p in vals||x.c==="L")un.push(x);continue}
+  b.push({k,m:MODS[parseInt(vals[x.mo])||0]||"",d:MODE[parseInt(vals[x.md])||0]||"",l:x.l,s:x.s,c:x.c,n:x.n})}
+ for(const [p,raw] of Object.entries(vals)){if(known.has(p))continue;const leaf=p.split("/").pop(),v=parseInt(raw);
+  if(!/(key|bind)/i.test(leaf)||/(mod|mode|press|pos|style|size|time|delay|second|hold)/i.test(leaf)||!(v>1)||!DIK[v])continue;
+  b.push({k:DIK[v],m:"",d:"",l:leaf.replace(/_/g," "),s:p.split("/")[0],c:"O",n:"not in the built-in list"})}
+ const boundAct=new Set();
+ for(const [a,n] of binds){const k=kname(n);if(!k)continue;boundAct.add(a);const c=DB.c[a];
+  if(c)b.push({k,m:"",d:"",l:c[0],s:c[2],c:c[1],n:"game bind"+(c[3]?" · "+c[3]:"")});else e.push({k,l:DB.a[a]||a})}
+ for(const a of ["xrr_voice_ptt","xrr_tag","xrr_chat"])if(binds.length&&!boundAct.has(a))un.push({l:DB.c[a][0],s:"xrRazom"});
+ D={b,e,un}}
+const R=[
+ [["Esc"],0.5,["F1"],["F2"],["F3"],["F4"],0.5,["F5"],["F6"],["F7"],["F8"],0.5,["F9"],["F10"],["F11"],["F12"]],
+ [["`"],["1"],["2"],["3"],["4"],["5"],["6"],["7"],["8"],["9"],["0"],["-"],["="],["Backspace",2]],
+ [["Tab",1.5],["Q"],["W"],["E"],["R"],["T"],["Y"],["U"],["I"],["O"],["P"],["["],["]"],["\\",1.5]],
+ [["Caps",1.75],["A"],["S"],["D"],["F"],["G"],["H"],["J"],["K"],["L"],[";"],["'"],["Enter",2.25]],
+ [["LShift",2.25],["Z"],["X"],["C"],["V"],["B"],["N"],["M"],[","],["."],["/"],["RShift",2.75]],
+ [["LCtrl",1.5],["Win",1.25],["LAlt",1.25],["Space",6.25],["RAlt",1.25],["Menu",1.25],["RCtrl",1.5]]];
+const NAV=[[["Ins"],["Home"],["PgUp"]],[["Del"],["End"],["PgDn"]],[[0],[0],[0]],[[0],["Up"],[0]],[["Left"],["Down"],["Right"]]];
+const NUM=[[["NumLock"],["Num/"],["Num*"],["Num-"]],[["Num7"],["Num8"],["Num9"],["Num+"]],[["Num4"],["Num5"],["Num6"],[0]],[["Num1"],["Num2"],["Num3"],["NumEnter"]],[["Num0",2.08],["Num."],[0]]];
+const SHOW={"Num-":"Num −","Num+":"Num +","Num*":"Num *","Num/":"Num /","NumEnter":"Num Ent","LShift":"Shift","RShift":"Shift","LCtrl":"Ctrl","RCtrl":"Ctrl","LAlt":"Alt","RAlt":"AltGr","NumLock":"Num"};
+const on=new Set(Object.keys(CAT));
+const byKey=k=>D.b.filter(x=>x.k===k&&on.has(x.c));
+const engKey=k=>D.e.filter(x=>x.k===k);
+const combo=x=>(x.m?x.m+" + ":"")+(SHOW[x.k]||x.k)+(x.d==="hold"?" (hold)":x.d==="2x"?" (double-tap)":"");
+const sig=x=>x.k+"|"+x.m+"|"+x.d;
+const ctx=x=>x.n&&!x.n.startsWith("game bind")||/·/.test(x.n||"");
+let SH=[],clash=new Set();
+function sharedList(){
+ const g={};for(const x of D.b){(g[sig(x)]=g[sig(x)]||[]).push(x)}
+ for(const e of D.e){const s=e.k+"||";if(g[s])g[s].push({k:e.k,m:"",d:"",l:e.l,s:"game bind",c:"E",n:""})}
+ return Object.values(g).filter(a=>a.length>1)}
+function keyHTML(k,w){
+ if(!k)return `<div class="k gap" style="--w:${w||1}"></div>`;
+ const xs=byKey(k),es=engKey(k),c=xs[0]?`var(--${xs[0].c})`:"";
+ const lines=xs.slice(0,2).map(x=>`<span style="--c:var(--${x.c})">${x.m?`<em class="b">${x.m[0]}</em>`:""}${x.d==="hold"?'<em class="b">hold</em>':x.d==="2x"?'<em class="b">2×</em>':""}${esc(x.l)}</span>`).join("");
+ const more=xs.length>2?`<span class="more">+${xs.length-2} more</span>`:"";const eng=es.length&&xs.length<2?`<span class="eng">${esc(es[0].l)}</span>`:"";
+ return `<button class="k${xs.length?" on":""}" style="--w:${w||1};--cat:${c}" data-k="${esc(k)}" aria-label="${esc(SHOW[k]||k)}"><b>${esc(SHOW[k]||k)}</b>${clash.has(k)?'<i class="tri">▲</i>':""}${lines}${more}${eng}</button>`}
+function rowsHTML(rows){return rows.map(r=>`<div class="row">${r.map(c=>typeof c==="number"?`<div class="k gap" style="--w:${c}"></div>`:keyHTML(c[0],c[1])).join("")}</div>`).join("")}
+function mouseHTML(){
+ const t=k=>{const xs=byKey(k),es=engKey(k);return (xs.map(x=>x.l).concat(es.map(e=>e.l))).join(" · ")||"—"};
+ const col=k=>byKey(k)[0]?`var(--${byKey(k)[0].c})`:"var(--keyb)";
+ return `<div class="mouse"><svg viewBox="0 0 230 300" role="img" aria-label="Mouse buttons">
+ <rect x="60" y="20" width="110" height="190" rx="55" fill="var(--key)" stroke="var(--keyb)" stroke-width="2"/>
+ <line x1="115" y1="20" x2="115" y2="95" stroke="var(--keyb)" stroke-width="2"/><rect x="108" y="45" width="14" height="30" rx="7" fill="var(--ink)"/>
+ <rect x="52" y="105" width="14" height="30" rx="4" fill="${col("Mouse5")}"/><rect x="52" y="142" width="14" height="30" rx="4" fill="${col("Mouse4")}"/>
+ </svg>
+ ${[["Mouse1","Left"],["Mouse2","Right"],["Mouse3","Wheel click"],["Mouse5","Side · forward"],["Mouse4","Side · back"]].map(([k,n])=>`<button class="k${byKey(k).length?" on":""}" style="--w:3.4;margin-top:var(--g);--cat:${byKey(k)[0]?`var(--${byKey(k)[0].c})`:""}" data-k="${k}"><b>${n}${clash.has(k)?' <i class="tri" style="position:static">▲</i>':""}</b><span class="eng">${esc(t(k))}</span></button>`).join("")}</div>`}
+function render(){
+ document.getElementById("board").innerHTML=`<div class="kb">${rowsHTML(R)}</div><div class="kb">${rowsHTML(NAV)}</div><div class="kb">${rowsHTML(NUM)}</div>${mouseHTML()}`;
+ document.querySelectorAll(".k[data-k]").forEach(b=>{b.onmouseenter=b.onfocus=b.onclick=()=>detail(b.dataset.k)})}
+function lineHTML(x){const col=x.c==="E"?"var(--E)":`var(--${x.c})`;return `<div class="line"><span class="combo">${esc(combo(x))}</span><span>${esc(x.l)}</span><span class="tag" style="background:${col}">${esc(x.c==="E"?"Game":CAT[x.c])}</span><span class="src">${esc(x.s)}</span>${x.n?`<span class="note">${esc(x.n)}</span>`:""}</div>`}
+function detail(k){
+ document.querySelectorAll(".k.sel").forEach(e=>e.classList.remove("sel"));document.querySelectorAll(`.k[data-k="${CSS.escape(k)}"]`).forEach(e=>e.classList.add("sel"));
+ const xs=D.b.filter(x=>x.k===k),es=engKey(k).map(e=>({k,m:"",d:"",l:e.l,s:"Game bind",c:"E",n:""}));
+ document.getElementById("detail").innerHTML=`<h3>${esc(SHOW[k]||k)}</h3>`+(xs.concat(es).map(lineHTML).join("")||'<div class="src">Nothing bound.</div>')}
+function all(){
+ SH=sharedList();clash=new Set(SH.flatMap(a=>a.filter(x=>!ctx(x)).length>1?[a[0].k]:[]));
+ document.getElementById("chips").innerHTML=Object.entries(CAT).filter(([c])=>D.b.some(x=>x.c===c)).map(([c,n])=>`<button class="chip" id="chip-${c}" aria-pressed="${on.has(c)}" data-c="${c}"><i style="background:var(--${c})"></i>${n} <span class="src">${D.b.filter(x=>x.c===c).length}</span></button>`).join("");
+ document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{const c=b.dataset.c;on.has(c)?on.delete(c):on.add(c);b.setAttribute("aria-pressed",on.has(c));render()});
+ document.getElementById("shared").innerHTML=SH.sort((a,b)=>(a.some(ctx)?1:0)-(b.some(ctx)?1:0)).map(a=>`<li><kbd>${esc(combo(a[0]).replace(/ \(.*\)$/,""))}</kbd>${a[0].d?` ${a[0].d==="hold"?"hold":"double-tap"}`:""}: ${a.map(x=>`${esc(x.l)} <span class="src">(${esc(x.s)}${x.n?", "+esc(x.n):""})</span>`).join(" + ")}</li>`).join("")||"<li>None.</li>";
+ const ub={};for(const x of D.un)(ub[x.s]=ub[x.s]||[]).push(x.l);
+ document.getElementById("unbound").innerHTML=Object.entries(ub).map(([s,ls])=>`<li><b>${esc(s)}</b>: ${esc(ls.join(", "))}</li>`).join("")+'<li><b>Mouse wheel with a modifier</b> (Personal Adjustable Waypoint): hold <kbd>Ctrl</kbd> or <kbd>Alt</kbd> and scroll to change pin set or icon, if set in its MCM page.</li>';
+ document.getElementById("listbody").innerHTML=Object.entries(CAT).filter(([c])=>D.b.some(x=>x.c===c)).map(([c,n])=>`<h3><i style="background:var(--${c})"></i>${n}</h3>`+D.b.filter(x=>x.c===c).map(lineHTML).join("")).join("");
+ document.getElementById("detail").innerHTML='<h3>Pick a key</h3><div class="src">Hover or tap any key to see everything bound to it.</div>';
+ render()}
+const st=document.getElementById("status");
+function load(mcm,user,label){compute(parseMCM(mcm||""),parseUser(user||""));all();st.textContent=label}
+const LS="gamma-keybinds-files";
+function save(o){try{localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
+async function readFiles(fs){
+ let mcm=null,user=null,names=[];
+ for(const f of fs){const t=await f.text();if(/^\s*bind\s/m.test(t)){user=t;names.push(f.name)}else if(/^\s*[\w.-]+\/[\w\/.-]+\s*=/m.test(t)){mcm=t;names.push(f.name)}}
+ if(!mcm&&!user){st.textContent="Those files don't look like axr_options.ltx or user.ltx.";return}
+ const prev=(()=>{try{return JSON.parse(localStorage.getItem(LS))||{}}catch(e){return {}}})();
+ mcm=mcm??prev.mcm??null;user=user??prev.user??null;
+ save({mcm,user});
+ load(mcm,user,"Showing your files"+(mcm?"":" (no MCM file yet: only game binds)")+(user?"":" (no user.ltx yet: only MCM hotkeys)"))}
+const inp=document.getElementById("files");
+document.getElementById("pick").onclick=()=>inp.click();
+inp.onchange=()=>{readFiles([...inp.files]);inp.value=""};
+document.getElementById("example").onclick=()=>{try{localStorage.removeItem(LS)}catch(e){}load(X.ex.mcm,X.ex.user,"Showing the example install")};
+const dz=document.getElementById("drop");
+dz.ondragover=e=>{e.preventDefault();dz.classList.add("drag")};dz.ondragleave=()=>dz.classList.remove("drag");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("drag");readFiles([...e.dataTransfer.files])};
+const wrap=document.querySelector(".wrap");
+function fit(){const W=wrap.clientWidth,wide=W>=1000;wrap.style.setProperty("--u",Math.min(72,Math.floor(wide?W/27.8:W/16))+"px")}
+const ro=new ResizeObserver(fit);ro.observe(wrap);fit();
+const saved=(()=>{try{return JSON.parse(localStorage.getItem(LS))}catch(e){return null}})();
+saved&&(saved.mcm||saved.user)?load(saved.mcm,saved.user,"Showing your files (remembered)"):load(X.ex.mcm,X.ex.user,"Showing the example install");
+}
+</script>
+</body>
+</html>
